@@ -22,5 +22,23 @@
 - Tests sprechen nie den echten Supabase-Dienst an (`navigator.webdriver` → Attrappe aus `tests/helpers.ts`).
 - Pfade relativ zu `import.meta.env.BASE_URL` bauen, nie hart `/SupBuddy/`.
 
+## Struktur
+- Zweck: Fans planen, wo und wann sie ihre Athleten (Rad, Lauf, Triathlon) an der Strecke anfeuern. Live: https://hoevercraft.github.io/SupBuddy/
+- `src/main.ts` Einstieg; Logik (`plan.ts`, `schedule.ts`, `gpx.ts`, `transit.ts`, `live.ts` …) getrennt von UI-Dateien `*-ui.ts`.
+- `src/backend.ts` + `supabase/schema.sql`: geteilte Sichtungen/Live-Positionen. `src/vendor/`: fremder Code (QR), nicht umbauen.
+- `tests/*.spec.ts` + `tests/fixtures/` (GPX-Strecken, Transitous-Antwort); gemeinsame Attrappen in `tests/helpers.ts`.
+- `.github/workflows/deploy.yml`: Tests auf jedem Push/PR, Deploy auf Pages nur von `main`.
+  `keepalive.yml`: täglicher Supabase-Ping; Workflow bewusst nicht selbst reaktivieren.
+
 ## Befehle
-- `npm run dev`, `npm run build`, `npm test`, `node scripts/make-icons.mjs`
+- `npm run dev`, `npm run build` (inkl. `tsc --noEmit`), `npm run typecheck`, `npm run preview`
+- `npm test`; einmalig `npm run test:install` (Chromium + WebKit)
+- `node scripts/make-icons.mjs` (App-Icons in `public/`)
+- Kein Linter/Formatter konfiguriert.
+
+## Git
+- Branches: `feature/…`, `fix/…`, `chore/…`, `docs/…`, `test/…` (deutsche Kurznamen), Merge per PR.
+- Commit-Messages deutsch, Form „Bereich: was geändert“ (z. B. „Keep-alive: …“, „Stufe 5a: …“).
+- Version in `package.json` bei Stufen-Releases anheben.
+- Secrets (Tokens, API-Keys, Passwörter, `.env`) nie committen; ein globaler gitleaks-pre-commit-Hook blockiert sie.
+  Den Hook nie mit `--no-verify` umgehen; bei einem Fehlalarm Jan fragen.
