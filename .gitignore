@@ -9,3 +9,10 @@ playwright-report/
 ios/App/Pods/
 android/.gradle/
 android/app/build/
+
+# Secrets und lokale Claude-Dateien
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
