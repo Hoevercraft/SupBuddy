@@ -42,3 +42,6 @@
 - Version in `package.json` bei Stufen-Releases anheben.
 - Secrets (Tokens, API-Keys, Passwörter, `.env`) nie committen; ein globaler gitleaks-pre-commit-Hook blockiert sie.
   Den Hook nie mit `--no-verify` umgehen; bei einem Fehlalarm Jan fragen.
+- `.gitleaksignore` enthält nur die Fingerprints des öffentlichen Supabase Publishable Keys (`sb_publishable_…`).
+  Neue Fundstellen dieses Keys dort ergänzen (Fingerprint aus `gitleaks git . --report-format json`);
+  Secret-/service_role-Keys nie ins Repo und nie in die Ignore-Liste.

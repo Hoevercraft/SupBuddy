@@ -1,0 +1,6 @@
+# Supabase publishable key (sb_publishable_…) – öffentlich by design, siehe CLAUDE.md.
+# Nur dieser Key darf hier stehen; Secret-/service_role-Keys niemals ignorieren.
+129ed22dffaf58f821c6280ddc623756a83375ea:.github/workflows/keepalive.yml:generic-api-key:20
+129ed22dffaf58f821c6280ddc623756a83375ea:.github/workflows/keepalive.yml:curl-auth-header:19
+129ed22dffaf58f821c6280ddc623756a83375ea:src/backend.ts:generic-api-key:11
+3e5571321920ea9dc3d15f902d8c36ad8f81e053:tests/live.spec.ts:generic-api-key:122
